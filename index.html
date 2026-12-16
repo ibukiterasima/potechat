@@ -1,54 +1,59 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f7f3e9"><meta name="description" content="ポテちゃんとおしゃべりしよう。学習や自由研究、創作をお手伝いするポテちゃんAI。">
-<title>ポテちゃんAI</title>
-<style>
-:root{--bg:#f7f3e9;--paper:#fffdf7;--paper2:#f3eddf;--ink:#493e32;--muted:#938777;--line:#e9e1d2;--green:#dcebbd;--green2:#b8d78a;--deep:#709d43;--shadow:0 8px 28px #5b493012}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:system-ui,-apple-system,"Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink)}button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}#app{height:100dvh;display:flex;flex-direction:column;max-width:1600px;margin:auto;background:var(--paper);overflow:hidden}
-.top{height:68px;flex:none;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#fffdf7eF;z-index:3}.brand{font-weight:850;font-size:19px;letter-spacing:.02em}.sprout{color:var(--deep)}.top-actions{display:flex;gap:10px;align-items:center}.iconbtn{border:0;background:transparent;width:40px;height:40px;border-radius:50%;font-size:20px}.iconbtn:hover{background:var(--paper2)}
-.layout{min-height:0;flex:1;display:grid;grid-template-columns:260px minmax(0,1fr)}.side{background:linear-gradient(180deg,#f3f0df,#fbf7ed);border-right:1px solid var(--line);padding:18px 14px;display:flex;flex-direction:column;gap:12px;overflow:auto}.mascot-stage{height:245px;border-radius:18px;background:linear-gradient(#dff0ee 0%,#eaf4db 56%,#d5e6b5 57%,#c8dfa5 100%);position:relative;display:grid;place-items:center;overflow:hidden}.sun{position:absolute;width:62px;height:62px;border-radius:50%;background:#fff3c8;right:24px;top:22px;opacity:.8}.cloud{position:absolute;width:90px;height:25px;border-radius:30px;background:#ffffff99;left:12px;top:68px}.potato{width:112px;height:142px;position:relative;z-index:1;background:radial-gradient(ellipse at 34% 24%,#f9d995,#e8bc70 68%,#c99753);border:2px solid #b88d50;border-radius:48% 48% 44% 44%/43% 43% 53% 53%;box-shadow:inset -8px -5px 0 #b8894a20,0 8px 10px #6e71402a;animation:bob 3s ease-in-out infinite}
-.potato:before{content:"";position:absolute;left:45px;top:-18px;width:22px;height:28px;border-left:4px solid #668b37;transform:rotate(17deg);border-radius:50%}
-.leaf{position:absolute;top:-25px;left:55px;width:28px;height:16px;background:#7da34b;border:1px solid #557c36;border-radius:100% 0 100% 0;transform:rotate(-20deg)}
-.eye{position:absolute;top:64px;width:9px;height:12px;background:#34291e;border-radius:50%}.eye.l{left:30px}.eye.r{right:30px}.cheek{position:absolute;top:83px;width:15px;height:7px;border-radius:50%;background:#e89d83aa}.cheek.l{left:16px}.cheek.r{right:16px}.mouth{position:absolute;top:82px;left:50%;width:13px;height:8px;border-bottom:2px solid #563c2b;border-radius:0 0 50% 50%;transform:translateX(-50%)}
-.arm{position:absolute;top:88px;width:19px;height:34px;background:#e8bc70;border:1px solid #b88d50;border-radius:50%}.arm.l{left:-11px;transform:rotate(25deg)}.arm.r{right:-11px;transform:rotate(-25deg)}
-.greeting{font-size:13px;line-height:1.65;background:#fffdf5;border:1px solid var(--line);border-radius:15px;padding:11px 13px;box-shadow:var(--shadow)}
-.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;font-weight:650;font-size:14px}.nav button.active,.nav button:hover{background:var(--green)}.nav .ico{display:inline-block;width:27px;font-size:17px}.stats{margin-top:auto;display:grid;gap:9px}.stat{background:#fffdf7;border:1px solid var(--line);border-radius:13px;padding:12px;font-size:12px}.stat strong{display:block;font-size:17px;margin-top:3px}.bar{height:7px;background:#eee8dc;border-radius:9px;overflow:hidden;margin:8px 0 4px}.bar i{display:block;height:100%;width:60%;background:var(--deep);border-radius:9px}
-.main{min-width:0;display:flex;flex-direction:column;position:relative}.chat-head{height:52px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid #eee8dc;font-size:13px}.status{color:var(--deep);font-weight:700}.messages{flex:1;min-height:0;overflow:auto;padding:26px clamp(14px,5vw,76px);display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth}.msg{display:flex;gap:10px;max-width:min(760px,90%);align-items:flex-start}.msg.user{align-self:flex-end;flex-direction:row-reverse}.avatar{width:34px;height:34px;border-radius:50%;background:#f0dfb9;display:grid;place-items:center;flex:none;font-size:21px;border:1px solid #e6d4ad}.bubble-wrap{min-width:0}.who{font-size:11px;color:var(--muted);margin:0 0 5px 3px}.bubble{padding:13px 16px;border-radius:5px 17px 17px 17px;background:#fff;border:1px solid #eee8dc;box-shadow:0 3px 12px #6b57300a;font-size:14px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.user .bubble{background:var(--green);border-color:#d3e5b0;border-radius:17px 5px 17px 17px}.time{font-size:10px;color:#a69b8d;text-align:right;margin-top:4px}.bubble ul{padding-left:20px;margin:8px 0}.composer-wrap{padding:12px clamp(12px,4vw,64px) 18px;border-top:1px solid var(--line);background:var(--paper)}.composer{display:flex;gap:10px;align-items:flex-end;border:1px solid var(--line);border-radius:22px;padding:8px 9px 8px 17px;background:#fff;box-shadow:var(--shadow)}.composer textarea{border:0;outline:0;resize:none;flex:1;max-height:130px;min-height:32px;padding:6px 0;color:var(--ink);background:transparent}.send{width:42px;height:42px;border:0;border-radius:50%;background:#8ebd55;color:white;font-size:21px;font-weight:800}.send:hover{background:#729e42}.hint{text-align:center;color:var(--muted);font-size:10px;margin-top:7px}
-.page{padding:28px clamp(18px,5vw,70px);overflow:auto}.page h1{font-size:24px;margin:0 0 8px}.sub{color:var(--muted);font-size:13px;margin-bottom:22px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;box-shadow:var(--shadow)}.panel h3{margin:0 0 10px;font-size:15px}.setting-row{display:flex;justify-content:space-between;align-items:center;gap:15px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.setting-row:last-child{border:0}.pill{border:1px solid var(--line);border-radius:99px;background:var(--paper);padding:7px 12px}.primary{background:var(--green);border:0;border-radius:10px;padding:10px 15px;font-weight:700}.empty{text-align:center;color:var(--muted);padding:50px 12px}.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.quick button{border:1px solid #dfe8cf;background:#f6faef;border-radius:99px;padding:7px 11px;font-size:12px}
-.mobile-nav{display:none}.toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:#4e493f;color:white;border-radius:99px;padding:9px 15px;font-size:12px;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1}
-body.dark{--bg:#242820;--paper:#2d3229;--paper2:#3a4033;--ink:#f1eadb;--muted:#b6ad9d;--line:#4b5042;--green:#435438;--green2:#6f8e4a;--deep:#a5ca76;--shadow:0 8px 28px #0003}body.dark .top{background:#2d3229}body.dark .side{background:#292f26}body.dark .greeting,body.dark .stat,body.dark .panel,body.dark .bubble,body.dark .composer{background:#343a30;color:var(--ink)}body.dark .user .bubble{background:#435438}body.dark .composer textarea{color:var(--ink)}body.dark .mascot-stage{filter:brightness(.78)}
-@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
-@media(min-width:1100px){.layout{grid-template-columns:220px minmax(0,1fr) 0}.side{padding:18px}.mascot-stage{height:240px}}
-@media(max-width:700px){#app{height:100dvh}.top{height:56px;padding:0 15px}.brand{font-size:17px}.layout{display:block;position:relative}.side{display:none}.main{height:100%}.chat-head{height:42px;padding:0 15px}.messages{padding:18px 12px 14px;gap:14px}.msg{max-width:94%}.bubble{font-size:13px;padding:11px 13px}.composer-wrap{padding:9px 10px calc(68px + env(safe-area-inset-bottom))}.mobile-nav{display:flex;position:absolute;bottom:0;left:0;right:0;height:58px;padding-bottom:env(safe-area-inset-bottom);background:#fffdf7;border-top:1px solid var(--line);justify-content:space-around;z-index:4}.mobile-nav button{border:0;background:transparent;font-size:10px;color:var(--muted);display:grid;place-items:center;min-width:55px}.mobile-nav button span{font-size:19px}.mobile-nav button.active{color:var(--deep);font-weight:800}.toast{bottom:125px}.page{padding:22px 15px 80px}}
-</style></head>
-<body><div id="app">
-<header class="top"><div class="brand">ポテちゃんAI<span class="sprout">🌱</span></div><div class="top-actions"><button class="iconbtn" id="themeBtn" aria-label="テーマ切替">☼</button><button class="iconbtn" id="menuBtn" aria-label="メニュー">☰</button></div></header>
-<div class="layout">
-<aside class="side"><div class="mascot-stage"><div class="sun"></div><div class="cloud"></div><div class="potato"><i class="leaf"></i><i class="eye l"></i><i class="eye r"></i><i class="cheek l"></i><i class="cheek r"></i><i class="mouth"></i><i class="arm l"></i><i class="arm r"></i></div></div>
-<div class="greeting" id="sideGreeting">やっほー！<br>ポテちゃんだよ〜！<br>今日はどんなことをお手伝いしようかな？</div>
-<nav class="nav" id="nav"><button data-page="chat" class="active"><span class="ico">💬</span>チャット</button><button data-page="history"><span class="ico">🕒</span>履歴</button><button data-page="favorites"><span class="ico">⭐</span>お気に入り</button><button data-page="about"><span class="ico">🥔</span>ポテちゃんについて</button><button data-page="settings"><span class="ico">⚙️</span>設定</button></nav>
-<div class="stats"><div class="stat">⭐ 今日のポテポイント<strong id="points">120pt</strong></div><div class="stat">レベル <b id="level">3</b><div class="bar"><i id="xpbar"></i></div><small id="xptext">つぎのレベルまで 80pt</small></div></div></aside>
-<main class="main"><div class="chat-head"><b id="pageTitle">チャット</b><span class="status" id="status">● ポテちゃんは元気！</span></div><section class="messages" id="messages" aria-live="polite"></section><section class="composer-wrap" id="composerWrap"><div class="composer"><textarea id="input" rows="1" placeholder="メッセージを入力..."></textarea><button class="send" id="send" aria-label="送信">➤</button></div><div class="hint">Enterで送信・Shift + Enterで改行</div></section><div class="toast" id="toast"></div></main>
-</div><nav class="mobile-nav" id="mobileNav"><button data-page="chat" class="active"><span>💬</span>チャット</button><button data-page="history"><span>🕒</span>履歴</button><button data-page="about"><span>🥔</span>ポテちゃん</button><button data-page="settings"><span>⚙️</span>設定</button></nav>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f3e9">
+  <meta name="description" content="ポテちゃんとおしゃべりしよう。学習や自由研究、創作をお手伝いするポテちゃんAI。">
+  <title>ポテちゃんAI</title>
+  <link rel="icon" href="./assets/images/mascot/potechan.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/css/base.css">
+  <link rel="stylesheet" href="./assets/css/layout.css">
+  <link rel="stylesheet" href="./assets/css/chat.css">
+  <link rel="stylesheet" href="./assets/css/themes.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="ポテちゃんAI ホーム">ポテちゃんAI<span>🌱</span></a>
+    <div class="top-actions"><span class="online-label"><i></i> ポテちゃんは元気！</span><button class="icon-button" id="theme-toggle" aria-label="テーマ切り替え">☼</button></div>
+  </header>
+  <div class="workspace">
+    <aside class="sidebar">
+      <div class="mascot-scene">
+        <span class="sun"></span><span class="cloud cloud-one"></span><span class="cloud cloud-two"></span>
+        <img class="mascot-image" src="./assets/images/mascot/potechan.svg" alt="芽が生えたじゃがいものポテちゃん">
+        <span class="flower flower-one">✿</span><span class="flower flower-two">✿</span>
+      </div>
+      <div class="greeting-card">やっほー！<br>ポテちゃんだよ〜！<br>今日はどんなことをお手伝いしようかな？</div>
+      <nav class="side-nav" aria-label="メインメニュー">
+        <button class="nav-item active" data-page="chat"><span>💬</span>チャット</button>
+        <button class="nav-item" data-page="history"><span>🕒</span>履歴</button>
+        <button class="nav-item" data-page="favorites"><span>⭐</span>お気に入り</button>
+        <button class="nav-item" data-page="about"><span>🥔</span>ポテちゃんについて</button>
+        <button class="nav-item" data-page="settings"><span>⚙️</span>設定</button>
+      </nav>
+      <div class="sidebar-stats">
+        <div class="stat-card"><span>今日のポテポイント</span><strong id="point-total">0 pt</strong></div>
+        <div class="stat-card"><span>レベル <b id="level-number">1</b></span><div class="level-track"><i id="level-progress"></i></div><small id="level-caption">つぎのレベルまで 100pt</small></div>
+      </div>
+    </aside>
+    <main class="main-panel">
+      <div class="page-header"><h1 id="page-title">チャット</h1><span id="page-subtitle">ポテちゃんとお話ししよう！</span></div>
+      <section class="chat-view" id="chat-view">
+        <div class="message-list" id="message-list" aria-live="polite"></div>
+        <form class="composer-wrap" id="chat-form">
+          <div class="composer"><textarea id="message-input" rows="1" maxlength="4000" placeholder="メッセージを入力..." aria-label="メッセージ"></textarea><button class="send-button" type="submit" aria-label="送信">➤</button></div>
+          <p class="composer-hint">Enterで送信・Shift + Enterで改行</p>
+        </form>
+      </section>
+      <section class="content-view" id="content-view" hidden></section>
+    </main>
+  </div>
+  <nav class="mobile-nav" aria-label="モバイルメニュー">
+    <button class="active" data-page="chat"><span>💬</span>チャット</button><button data-page="history"><span>🕒</span>履歴</button><button data-page="favorites"><span>⭐</span>お気に入り</button><button data-page="settings"><span>⚙️</span>設定</button>
+  </nav>
 </div>
-<script>
-const $=s=>document.querySelector(s), store={get(k,d){try{return JSON.parse(localStorage.getItem('pote_'+k))??d}catch{return d}},set(k,v){localStorage.setItem('pote_'+k,JSON.stringify(v))}};
-let messages=store.get('messages',[]),favorites=store.get('favorites',[]),points=store.get('points',120),dark=store.get('dark',false),page='chat';
-const now=()=>new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});
-function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(s){const t=$('#toast');t.textContent=s;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
-function updateStats(){let level=Math.floor(points/100)+2,progress=points%100;$('#points').textContent=points+'pt';$('#level').textContent=level;$('#xpbar').style.width=progress+'%';$('#xptext').textContent='つぎのレベルまで '+(100-progress)+'pt';store.set('points',points)}
-function addMessage(role,text){const m={role,text,time:now(),id:Date.now()+Math.random()};messages.push(m);store.set('messages',messages);renderMessages();return m}
-function bubble(m){let el=document.createElement('article');el.className='msg '+(m.role==='user'?'user':'bot');el.innerHTML=(m.role==='bot'?'<div class="avatar">🥔</div>':'')+'<div class="bubble-wrap"><div class="who">'+(m.role==='user'?'あなた':'ポテちゃんAI')+'</div><div class="bubble">'+escapeHTML(m.text).replace(/\n/g,'<br>')+'</div><div class="time">'+m.time+'</div>'+(m.role==='bot'?'<div class="quick"><button data-fav="'+m.id+'">☆ お気に入りに保存</button></div>':'')+'</div>';return el}
-function renderMessages(){const box=$('#messages');box.innerHTML='';if(!messages.length){messages=[{role:'bot',text:'やっほー！ポテちゃんだよ〜！\nなにか聞きたいことある〜？',time:now(),id:1},{role:'bot',text:'今日はこんなことをお手伝いできるよ！\n🌱 植物の成長を観察する\n🧪 スライムの作り方とふしぎ\n🌈 光のふしぎ実験\n💧 水のろ過実験\n\nどれが気になる〜？',time:now(),id:2}];store.set('messages',messages)}messages.forEach(m=>box.appendChild(bubble(m)));box.scrollTop=box.scrollHeight}
-function answer(q){let s=q.toLowerCase();if(/こんにちは|おはよう|こんばんは|やっほ|hello/.test(s))return'やっほー！今日もお話しできてうれしいな〜！今日は何をしようか？';if(/自由研究|研究/.test(s))return'自由研究だね〜！🌱\n身近なふしぎを観察して、予想→実験→記録→考察の順にまとめるといいよ！\n\nたとえば、植物の育ち方、水のろ過、身の回りの音や光の違いなどがあるよ。どんなテーマに興味がある？';if(/スライム/.test(s))return'スライムのふしぎだね〜！\nスライムは材料を混ぜることで、液体のようでもあり固体のようでもある独特な性質になるんだよ。\n\n作り方を調べるときは、材料の表示や対象年齢を確認して、大人と一緒に安全に試そうね！';if(/勉強|宿題|数学|英語|理科|社会/.test(s))return'勉強のお手伝いだね！📚\nもちろん！問題や分からないところを送ってくれたら、順番にやさしく説明するよ〜！';if(/絵|イラスト|漫画|ゲーム|アイデア|工作|作り/.test(s))return'創作の相談だね〜！✨\nいいね！まずは「どんなものを作りたいか」「どんな雰囲気にしたいか」を決めると考えやすいよ。いっしょにアイデアをふくらませよう！';if(/ありがとう/.test(s))return'どういたしまして〜！またいつでも聞いてね！🥔';return'なるほど〜！「'+q+'」についてだね！\n\nポテちゃんと一緒に考えてみよう！もう少し詳しく教えてくれたら、順番に整理してお手伝いするよ〜！\n\n※今は画面・会話機能の試作版だよ。本格的なAI回答機能は、サーバー側のAI接続を追加すると使えるようになるよ。'}
-function send(){let v=$('#input').value.trim();if(!v)return;addMessage('user',v);$('#input').value='';$('#input').style.height='auto';points+=5;updateStats();setTimeout(()=>addMessage('bot',answer(v)),450)}
-$('#send').onclick=send;$('#input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}});$('#input').addEventListener('input',e=>{e.target.style.height='auto';e.target.style.height=Math.min(e.target.scrollHeight,130)+'px'});
-$('#messages').addEventListener('click',e=>{let id=e.target.dataset.fav;if(id){let m=messages.find(x=>String(x.id)===id);if(m&&!favorites.some(x=>x.id===m.id)){favorites.push(m);store.set('favorites',favorites);toast('お気に入りに保存したよ！')}else toast('保存済みだよ！')}});
-function setPage(p){page=p;document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===p));let titles={chat:'チャット',history:'履歴',favorites:'お気に入り',about:'ポテちゃんについて',settings:'設定'};$('#pageTitle').textContent=titles[p];$('#composerWrap').style.display=p==='chat'?'':'none';$('#messages').style.display=p==='chat'?'':'none';let main=$('.main');let old=$('#pageContent');if(old)old.remove();if(p!=='chat'){let el=document.createElement('section');el.id='pageContent';el.className='page';main.insertBefore(el,$('#composerWrap'));if(p==='history'||p==='favorites'){let arr=p==='history'?messages:favorites;el.innerHTML='<h1>'+(p==='history'?'会話の履歴':'お気に入り')+'</h1><div class="sub">この端末に保存されているよ。</div>'+(arr.length?arr.slice().reverse().map(m=>'<div class="panel"><div style="font-size:11px;color:var(--muted)">'+(m.role==='user'?'あなた':'ポテちゃんAI')+' ・ '+m.time+'</div><p style="white-space:pre-wrap;line-height:1.7">'+escapeHTML(m.text)+'</p></div>').join(''):'<div class="empty">まだ何もないよ〜！</div>')+(p==='history'?'<button class="primary" id="clearHistory">履歴を消去</button>':'');let c=$('#clearHistory');if(c)c.onclick=()=>{if(confirm('会話履歴をすべて消去する？')){messages=[];store.set('messages',messages);setPage('history')}}}else if(p==='about'){el.innerHTML='<h1>ポテちゃんについて</h1><div class="sub">ポテちゃんAIへようこそ！</div><div class="panel" style="text-align:center"><div style="font-size:74px">🥔🌱</div><h3>やっほー！ポテちゃんだよ〜！</h3><p>おしゃべりしたり、勉強したり、自由研究や創作を一緒に考えたりするのが大好き！</p></div><div class="panel"><h3>できること</h3>💬 自然なおしゃべり<br>📚 学習サポート<br>🎨 創作アイデア<br>🌱 研究のお手伝い</div>'}else{el.innerHTML='<h1>設定</h1><div class="sub">ポテちゃんAIを自分好みにしよう。</div><div class="panel"><div class="setting-row"><span>🌙 ダークモード</span><button class="pill" id="darkToggle">'+(dark?'オン':'オフ')+'</button></div><div class="setting-row"><span>💬 会話データ</span><button class="pill" id="exportChat">書き出す</button></div><div class="setting-row"><span>⭐ ポテポイント</span><b>'+points+'pt</b></div><div class="setting-row"><span>アプリのバージョン</span><span>Prototype 0.1</span></div></div><div class="panel"><h3>開発について</h3><p style="font-size:13px;line-height:1.7">現在はブラウザー内で動く試作版だよ。会話履歴やポイントはこの端末に保存されるよ。本格的なAI接続には安全なサーバーが必要だよ。</p></div>';$('#darkToggle').onclick=()=>toggleDark();$('#exportChat').onclick=()=>{let blob=new Blob([messages.map(m=>(m.role==='user'?'あなた':'ポテちゃん')+'：'+m.text).join('\n\n')],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='potechat-history.txt';a.click();URL.revokeObjectURL(a.href)}}}}
-function toggleDark(){dark=!dark;document.body.classList.toggle('dark',dark);store.set('dark',dark);$('#themeBtn').textContent=dark?'☾':'☼';let b=$('#darkToggle');if(b)b.textContent=dark?'オン':'オフ'}
-$('#themeBtn').onclick=toggleDark;$('#menuBtn').onclick=()=>{if(innerWidth<=700)setPage(page==='chat'?'settings':'chat');else toast('左のメニューから選んでね！')};document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.page)));
-if(dark){document.body.classList.add('dark');$('#themeBtn').textContent='☾'}updateStats();renderMessages();
-</script></body></html>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./assets/js/app.js"></script>
+</body></html>
