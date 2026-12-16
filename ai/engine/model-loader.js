@@ -3,7 +3,7 @@ import { storage } from "../../assets/js/storage.js";
 const MODELS = {
   compact: "Llama-3.2-1B-Instruct-q4f16_1-MLC",
   fallback: "Qwen2.5-0.5B-Instruct-q4f16_1-MLC",
-  standard: "Qwen2.5-1.5B-Instruct-q4f16_1-MLC"
+  standard: "Qwen2-1.5B-Instruct-q4f16_1-MLC"
 };
 
 let enginePromise = null;
