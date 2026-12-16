@@ -1,8 +1,8 @@
 import { storage, createId, formatTime } from "./storage.js";
 import { createMascotAvatar } from "./mascot.js";
 import { addPoints } from "./points.js";
-import { generateLocalReply, loadLocalModel, chooseModel } from "../../ai/engine/model-loader.js";
-import { getMemories, saveMemory, memoryContext, detectMemoryCandidate } from "../../ai/memory/database.js";
+import { generateLocalReply, chooseModel } from "../../ai/engine/model-loader.js";
+import { saveMemory, memoryContext, detectMemoryCandidate } from "../../ai/memory/database.js";
 
 let messages = storage.get("messages", []);
 let isFirstRun = storage.get("messages", null) === null;
